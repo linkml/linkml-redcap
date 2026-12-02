@@ -197,7 +197,13 @@ classes:
     slots:
       - redcap_repeat_instrument
       - redcap_repeat_instance
+      - redcap_event_name
     slot_usage:
+      redcap_event_name:
+        description: >-
+          The event the instance was captured in, when the events of a
+          longitudinal project are merged into one record. Absent in classic
+          projects.
       redcap_repeat_instance:
         description: >-
           The 1-based instance number of this repeating-instrument instance
