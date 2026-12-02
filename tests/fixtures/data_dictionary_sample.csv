@@ -1,0 +1,17 @@
+"Variable / Field Name","Form Name","Section Header","Field Type","Field Label","Choices, Calculations, OR Slider Labels","Field Note","Text Validation Type OR Show Slider Number","Text Validation Min","Text Validation Max",Identifier?,"Branching Logic (Show field only if...)","Required Field?","Custom Alignment","Question Number (surveys only)","Matrix Group Name","Matrix Ranking?","Field Annotation"
+record_id,demographics,,text,"Record ID",,,,,,,,,,,,,
+date_of_birth,demographics,"Basic data",text,"Date of birth",,"YYYY-MM-DD",date_ymd,1900-01-01,,y,,y,,,,,
+sex,demographics,,dropdown,"Sex at birth","1, Female | 2, Male | -2, Unknown",,,,,,,y,LH,,,,
+email,demographics,,text,"E-mail",,,email,,,y,,,,,,,@HIDDEN-SURVEY
+consented,demographics,,yesno,"Consent given?",,,,,,,,,,,,,
+intro,visit,,descriptive,"<b>Enter one row per visit.</b>",,,,,,,,,,,,,
+visit_date,visit,,text,"Visit date",,,date_dmy,,,,,y,,,,,
+weight,visit,,text,"Weight (kg)",,"One decimal",number_1dp,1,400,,,,,,,,
+height,visit,,text,"Height (cm)",,,integer,30,250,,,,,,,,
+bmi,visit,,calc,"BMI","round([weight]/(([height]/100)^2),1)",,,,,,,,,,,,
+pain,visit,,slider,"Pain today","none | moderate | worst",,number,,,,,,,,,,
+symptoms,visit,,checkbox,"Symptoms","1, Fever | 2, Cough | 99, Other",,,,,,,,,,,,
+symptoms_other,visit,,notes,"Other symptoms",,,,,,,"[symptoms(99)] = '1'",,,,,,
+qol_mobility,visit,"Quality of life",radio,"Mobility","0, No problems | 1, Some problems | 2, Unable",,,,,,,,,,qol,,
+qol_selfcare,visit,,radio,"Self-care","0, No problems | 1, Some problems | 2, Unable",,,,,,,,,,qol,,
+phenotype,visit,,text,"Phenotype",BIOPORTAL:HP,,,,,,,,,,,,

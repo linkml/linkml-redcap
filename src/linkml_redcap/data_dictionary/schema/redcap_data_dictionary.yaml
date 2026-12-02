@@ -407,6 +407,10 @@ enums:
         description: US ZIP code format.
       alpha_only:
         description: Letters only (no numbers or special characters).
+      autocomplete:
+        description: >-
+          Not a validation: marks a dropdown whose choices are searched as the
+          user types.
 
   CustomAlignment:
     description: Field alignment options for the data entry form.

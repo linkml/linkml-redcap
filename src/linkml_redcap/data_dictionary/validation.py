@@ -85,7 +85,10 @@ def _check_field(
     elif field_type == "slider" and choices.count("|") > 2:
         errors.append("a slider takes at most three labels")
 
-    if field.get(validation) and field_type not in ("text", "slider"):
+    if field.get(validation) == "autocomplete":
+        if field_type != "dropdown":
+            errors.append("only a dropdown can be an autocomplete field")
+    elif field.get(validation) and field_type not in ("text", "slider"):
         errors.append(f"a {field_type} field cannot have a validation type")
     if (field.get("text_validation_min") or field.get("text_validation_max")) and not (
         field.get(validation)
