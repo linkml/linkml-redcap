@@ -79,3 +79,34 @@ def test_record_public_surface_present():
 def test_form_complete_status_values_stable():
     enum = record_view().get_enum("FormCompleteStatus")
     assert {"0", "1", "2"} <= set(enum.permissible_values)
+
+
+def test_python_api_stable():
+    import linkml_redcap.data_dictionary as dd
+    import linkml_redcap.project as project
+
+    assert {
+        "columns",
+        "format_choices",
+        "parse_choices",
+        "read_data_dictionary",
+        "read_header",
+        "validate_data_dictionary",
+        "write_data_dictionary",
+    } <= set(dd.__all__)
+    assert {
+        "Instrument",
+        "data_dictionary_to_schema",
+        "instruments",
+        "load_schema",
+        "root_class",
+        "schema_to_data_dictionary",
+    } <= set(project.__all__)
+
+
+def test_dd_columns_have_csv_headers():
+    from linkml_redcap.data_dictionary import columns
+
+    assert all(columns().values())
+    assert list(columns())[0] == "variable_field_name"
+    assert list(columns())[-1] == "field_annotation"
