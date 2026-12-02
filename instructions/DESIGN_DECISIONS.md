@@ -221,9 +221,23 @@ BioPortal autocomplete accepts *any* BioPortal ontology — so the enum actually
 mismodelled REDCap. The REDCap-native fact (the `BIOPORTAL:<NAME>` choices-column
 syntax) is retained as a description on `Field`.
 
-## Open items to revisit
+## 11. Project schemas: instruments are read from the schema, conventions are not
 
-- A few `Field` / `Choice` / `Instrument` descriptions still use "In RareLink,
-  …" illustrative examples. They are honestly framed as examples (not REDCap
-  rules) and define no structure, so they are left for now; tidy if a fully
-  example-free base is wanted.
+`linkml_redcap.project` converts between a data dictionary and the LinkML schema
+of one project. It passes the neutrality test (§2): every rule names a REDCap
+construct.
+
+- An instrument is a class nested under the root (`StructuredRecord`) or under
+  its repeated element (`RepeatedElement`). This is the envelope of §2, applied.
+- A data dictionary column is the slot annotation `redcap_<column>`, where
+  `<column>` is the attribute name in the `data_dictionary` schema. The
+  annotation vocabulary is therefore that schema; nothing is restated.
+- Where LinkML already says the same thing, the column is derived and no
+  annotation is needed: `title` is the label, an enum range the choices, a typed
+  range the validation, `required` the required flag.
+- Whether an instrument repeats is not in a data dictionary. The caller states it.
+
+Still out of scope: what a variable name or a field
+annotation *means* (ontology codes, versions, Phenopacket and FHIR targets), and
+the choice between nesting instruments as named blocks and any other structured
+layout a project prefers downstream.
