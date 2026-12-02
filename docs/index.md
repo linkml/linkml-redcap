@@ -4,7 +4,7 @@ LinkML schemas modelling **REDCap** structures — vendor-neutral, fully typed, 
 backwards-compatible — for use as the canonical substrate in schema-driven
 conversion pipelines.
 
-The package ships two schemas plus small loaders:
+The package ships two schemas, small loaders, and the tooling that consumes them:
 
 - **Data dictionary** (`linkml_redcap.data_dictionary`) — a meta-schema for the
   REDCap data dictionary (the 18-column CSV that *describes* a project).
@@ -34,6 +34,34 @@ ontology conventions and the Phenopacket/FHIR engine live in
 ```bash
 pip install linkml-redcap
 ```
+
+## Importing the schemas
+
+In your own LinkML schema, declare the import by **canonical URI** (the URI
+form resolves from any directory depth; a bare `redcap_record` is rewritten
+relative to the importing file by linkml-runtime and breaks in subdirectories):
+
+```yaml
+imports:
+  - linkml:types
+  - https://w3id.org/linkml/redcap-record              # record-data envelope
+  # - https://w3id.org/linkml/redcap-data-dictionary   # DD meta-schema
+```
+
+The URI is the schema's permanent identifier, not a download location — it
+resolves locally from the installed package:
+
+```python
+from linkml_runtime import SchemaView
+from linkml_redcap import importmap
+
+sv = SchemaView("my_schema.yaml", importmap=importmap())
+```
+
+For the LinkML CLI generators: `linkml-redcap-importmap importmap.json`, then
+pass `--importmap importmap.json`.
+
+## Loading the bundled schemas directly
 
 ```python
 from linkml_redcap.record import schema_view, group_flat_records

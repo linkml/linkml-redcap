@@ -114,8 +114,9 @@ def group_flat_records(
         event_aware: If True, longitudinal events are kept distinct by
             grouping on ``(record_id, redcap_event_name)`` and emitting one
             structured record per event (the event name is retained on the
-            output). If False (default, classic projects), rows are grouped on
-            ``record_id`` only.
+            output). If False (default), rows are grouped on ``record_id``
+            only: the events of a longitudinal export merge into one record
+            and each repeated element keeps the event it was captured in.
         drop_empty: If True, empty-string / None field values are omitted from
             each record and repeated element. REDCap's flat export pads every
             row to full width with empty strings; since REDCap treats empty as
@@ -176,6 +177,9 @@ def group_flat_records(
                     "redcap_repeat_instrument": instrument,
                     "redcap_repeat_instance": instance,
                 }
+                event = entry.get("redcap_event_name", "")
+                if not event_aware and not _is_empty(event):
+                    element["redcap_event_name"] = event
                 for field, value in entry.items():
                     if field in STRUCTURAL_KEYS or field == record_id_key:
                         continue
@@ -260,10 +264,15 @@ def ungroup_records(
             row[record_id_key] = record.get(record_id_key, "")
             row["redcap_repeat_instrument"] = element.get("redcap_repeat_instrument", "")
             row["redcap_repeat_instance"] = element.get("redcap_repeat_instance", "")
-            if "redcap_event_name" in record:
-                row["redcap_event_name"] = record["redcap_event_name"]
+            event = element.get("redcap_event_name", record.get("redcap_event_name"))
+            if event is not None:
+                row["redcap_event_name"] = event
             for key, value in element.items():
-                if key in ("redcap_repeat_instrument", "redcap_repeat_instance"):
+                if key in (
+                    "redcap_repeat_instrument",
+                    "redcap_repeat_instance",
+                    "redcap_event_name",
+                ):
                     continue
                 if isinstance(value, dict):
                     _flatten_block(row, value)

@@ -76,6 +76,7 @@ classes:
     attributes:
 
       variable_field_name:
+        title: "Variable / Field Name"
         description: >-
           The unique variable name for this field. Must contain only lowercase
           letters, numbers, and underscores. Cannot start with a number.
@@ -86,6 +87,7 @@ classes:
         pattern: "^[a-z][a-z0-9_]*$"
 
       form_name:
+        title: "Form Name"
         description: >-
           The instrument (form) this field belongs to. Must be lowercase
           with underscores only. All fields for a form must be contiguous.
@@ -94,6 +96,7 @@ classes:
         pattern: "^[a-z][a-z0-9_]*$"
 
       section_header:
+        title: "Section Header"
         description: >-
           Optional section header text displayed above this field to visually
           group fields within a form. Supports HTML/rich text.
@@ -101,6 +104,7 @@ classes:
         required: false
 
       field_type:
+        title: "Field Type"
         description: >-
           The type of input field. Determines how the field is rendered
           in the data entry form and what data it can accept.
@@ -108,6 +112,7 @@ classes:
         required: true
 
       field_label:
+        title: "Field Label"
         description: >-
           The display label shown to users during data entry. Supports
           HTML/rich text formatting. For ontology-based models, this
@@ -117,6 +122,7 @@ classes:
         required: true
 
       choices_calculations_slider_labels:
+        title: "Choices, Calculations, OR Slider Labels"
         description: >-
           For dropdown, radio, and checkbox fields: pipe-delimited list of
           'raw_value, label' pairs (e.g., '1, Yes | 2, No | 3, Unknown').
@@ -128,6 +134,7 @@ classes:
         required: false
 
       field_note:
+        title: "Field Note"
         description: >-
           Supplementary text displayed below the field during data entry.
           Typically provides instructions, expected formats, or context.
@@ -135,6 +142,7 @@ classes:
         required: false
 
       text_validation_type_or_show_slider_number:
+        title: "Text Validation Type OR Show Slider Number"
         description: >-
           For text fields: the validation type constraining input format.
           For slider fields: whether to show the numeric value ('number').
@@ -142,18 +150,21 @@ classes:
         required: false
 
       text_validation_min:
+        title: "Text Validation Min"
         description: >-
           Minimum allowed value for validated text fields (dates, numbers).
         range: string
         required: false
 
       text_validation_max:
+        title: "Text Validation Max"
         description: >-
           Maximum allowed value for validated text fields (dates, numbers).
         range: string
         required: false
 
       identifier:
+        title: "Identifier?"
         description: >-
           Whether this field contains identifying information (PHI).
           Set to 'y' for identifier fields. Affects data export behaviour.
@@ -161,6 +172,7 @@ classes:
         required: false
 
       branching_logic:
+        title: "Branching Logic (Show field only if...)"
         description: >-
           Conditional display logic. Uses REDCap's branching syntax
           (e.g., '[field_name] = ''value'''). When specified, the field
@@ -169,6 +181,7 @@ classes:
         required: false
 
       required_field:
+        title: "Required Field?"
         description: >-
           Whether the field is required for form completion. Set to 'y'
           for required fields. Can also contain conditional expressions
@@ -177,6 +190,7 @@ classes:
         required: false
 
       custom_alignment:
+        title: "Custom Alignment"
         description: >-
           Controls the alignment of the field on the form.
           LV = Left Vertical, LH = Left Horizontal,
@@ -185,6 +199,7 @@ classes:
         required: false
 
       question_number:
+        title: "Question Number (surveys only)"
         description: >-
           Custom question number for surveys. Overrides auto-numbering.
           Any text entered here is displayed as the question number.
@@ -192,6 +207,7 @@ classes:
         required: false
 
       matrix_group_name:
+        title: "Matrix Group Name"
         description: >-
           Groups multiple radio/checkbox fields into a matrix display.
           All fields with the same matrix_group_name must be contiguous
@@ -201,6 +217,7 @@ classes:
         pattern: "^[a-z0-9_]*$"
 
       matrix_ranking:
+        title: "Matrix Ranking?"
         description: >-
           Whether ranking is enabled for this matrix group. When enabled,
           no two fields in the matrix can have the same selected value.
@@ -208,6 +225,7 @@ classes:
         required: false
 
       field_annotation:
+        title: "Field Annotation"
         description: >-
           REDCap's field annotation column — free text plus action tags
           (e.g. @HIDDEN, @READONLY, @CALCTEXT). Any structured convention layered
@@ -389,6 +407,10 @@ enums:
         description: US ZIP code format.
       alpha_only:
         description: Letters only (no numbers or special characters).
+      autocomplete:
+        description: >-
+          Not a validation: marks a dropdown whose choices are searched as the
+          user types.
 
   CustomAlignment:
     description: Field alignment options for the data entry form.

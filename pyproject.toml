@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "linkml-redcap"
-version = "0.1.2"
-description = "LinkML schemas modelling REDCap structures — the data dictionary and the record-data envelope"
+version = "0.1.3"
+description = "LinkML schemas and tooling for REDCap: the data dictionary, the record envelope, and project schemas that generate both"
 authors = [
     "Adam SL Graefe <adam.graefe@charite.de>",
     "Corey Cox <corey@tislab.org>"
@@ -31,6 +31,7 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
 ]
@@ -43,10 +44,11 @@ include = [
 ]
 
 [tool.poetry.dependencies]
-python = ">=3.10,<3.13"
+python = ">=3.10,<4.0"
 linkml-runtime = ">=1.9.4"
 
 [tool.poetry.scripts]
+linkml-redcap = "linkml_redcap.cli:main"
 linkml-redcap-importmap = "linkml_redcap._importmap:main"
 
 [tool.poetry.group.dev.dependencies]

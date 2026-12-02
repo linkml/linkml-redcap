@@ -35,6 +35,41 @@ pip install linkml-redcap
 
 ## Usage
 
+### Importing the schemas from your own LinkML schema
+
+Declare the import by **canonical URI** — the URI form is the only one that
+resolves from any directory depth. linkml-runtime rewrites a bare name relative
+to the importing file (`imports_closure()`: rewritten `if "/" in sn and ":" not
+in i`), so `redcap_record` breaks as soon as your schema lives in a
+subdirectory; imports containing `:` are exempt.
+
+```yaml
+imports:
+  - linkml:types
+  - https://w3id.org/linkml/redcap-record              # record-data envelope
+  # - https://w3id.org/linkml/redcap-data-dictionary   # DD meta-schema
+```
+
+The URI is the schema's permanent **identifier**, not a download location —
+resolution happens locally, from the installed package, via the bundled
+importmap:
+
+```python
+from linkml_runtime import SchemaView
+from linkml_redcap import importmap
+
+sv = SchemaView("my_schema.yaml", importmap=importmap())
+```
+
+For the LinkML CLI generators, which take a JSON file:
+
+```bash
+linkml-redcap-importmap importmap.json
+gen-project --importmap importmap.json my_schema.yaml
+```
+
+### Loading the bundled schemas directly
+
 ```python
 # --- the data dictionary meta-schema ---
 from linkml_redcap.data_dictionary import schema_view as dd_view
@@ -115,6 +150,46 @@ shape of REDCap record data, in the two serializations the data uses:
 
 See [`instructions/MAPPING_WORKFLOW.md`](instructions/MAPPING_WORKFLOW.md) for the
 full flat → grouped → structured pipeline and how it feeds Phenopacket/FHIR export.
+
+### Data dictionary files (`linkml_redcap.data_dictionary`)
+
+```python
+from linkml_redcap.data_dictionary import (
+    read_data_dictionary, validate_data_dictionary, write_data_dictionary,
+)
+
+fields = read_data_dictionary("MyProject_DataDictionary.csv")
+problems = validate_data_dictionary(fields)   # [] when REDCap would accept it
+write_data_dictionary(fields, "checked.csv")
+```
+
+A dictionary is a list of fields, one `dict` per row, keyed by the attribute
+names of `Field` in the schema; empty cells are left out. The validator reports
+what REDCap rejects or silently miss imports: a non-text record identifier, split
+forms, invalid or repeated variable names, unknown field types, choice fields
+without well-formed choices, mixed matrix groups.
+
+### Project schemas (`linkml_redcap.project`)
+
+A *project schema* is the LinkML schema of one REDCap project. Its root class
+specialises `StructuredRecord`; each class nested under the root is an
+instrument, each class nested under the root's repeated element a repeating
+instrument, and the slots of an instrument class are its fields.
+
+```bash
+linkml-redcap validate MyProject_DataDictionary.csv
+linkml-redcap to-schema MyProject_DataDictionary.csv --name my_project --repeating visit -o my_project.yaml
+linkml-redcap to-dictionary my_project.yaml -o MyProject_DataDictionary.csv
+```
+
+`to-schema` writes choice lists as enums and validated text fields as typed
+ranges. Whatever LinkML cannot express (field notes, branching logic, action
+tags) is kept as `redcap_<column>` slot annotations, so `to-dictionary` returns
+the dictionary it started from. Going the other way, a column is taken from its
+annotation when one is set and is otherwise derived from the slot (`title`,
+`range`, enum, `required`), so a hand-written schema needs few annotations.
+Which instruments repeat is project configuration, not part of a data
+dictionary, hence `--repeating`.
 
 ## Why this exists
 
